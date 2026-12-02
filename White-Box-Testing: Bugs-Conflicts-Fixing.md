@@ -20,36 +20,25 @@
 
    Windows to Ubuntu-Wazuh ports 443, 1514 and 1515: Working properly.
 
-De Windows a Ubuntu-Wazuh los puertos 443, 1514 y 1515: Funcionando apropiadamente
-
 <img src="images/dmz-04.png" alt="dmz-04" width="70%">
 
 - Debian-DVWA to Ubuntu-Wazuh ports 1514 and 1515: Working properly
 
 <img src="images/dmz-05.png" alt="dmz-05" width="70%">
 
-- After rebooting: ports 1514 and 1515 unexpectedly started refusing connections — the actual bug. Port 443 refused too, but that one's expected: DMZ was never supposed to reach the dashboard in the first place.
-
-ES:  Después de reiniciar: los puertos 1514 y 1515 empezaron a rechazar conexiones inesperadamente — el error real. El puerto 443 también fue rechazado, pero eso es lo esperado: DMZ nunca debía poder alcanzar el dashboard.
+- After rebooting: ports 1514 and 1515 unexpectedly started refusing connections (the actual bug). Port 443 refuse is expected: DMZ was never supposed to reach Wazuh's dashboard in the first place.
 
 <img src="images/dmz-06.png" alt="dmz-06" width="70%">
 
 - After looking through pfSense's firewall rules for configuration mistakes, everything was clean; the next step was checking that both Debian-DVWA's and Ubuntu-Wazuh's firewalls were disabled, to rule out that they were responsible for the connection bug.
 
-ES:  Después de revisar entre las reglas establecidas en pfSense firewall no se encontraron errores de configuración, el siguiente paso fue revisar que los firewalls tanto de Debian-DVWA como Ubuntu-Wazuh estuviesen inactivos para descartar que fuesen los causantes del error de conexión.
-
 <img src="images/dmz-07.png" alt="dmz-07" width="70%">
 
 - Ubuntu-Wazuh firewall disabled, then running command ```ss -tulpn``` (socket statistics) to check the network and ports' status on Wazuh, all 3 ports listening.
 
-ES:   Firewall de Ubuntu-Wazuh deshabilitado, luego se corre el comando ```ss -tulpn``` (estadísticas del socket) para verificar el estado de la red y los puertos de Wazuh, los 3 puertos en funcionamiento.
-
 <img src="images/dmz-08.png" alt="dmz-08" width="70%">
 
 - The next test was to reconfigure the IP address on pfSense
-
-
-ES:  La siguiente prueba fue mediante la reconfiguración de la dirección IP en pfSense.
 
 <img src="images/dmz-09.png" alt="dmz-09" width="70%">
 
@@ -186,7 +175,7 @@ work.
 
  Este problema impide la recolección de datos automatizada del programa inutilizando su fución principal.
 
- Indicios encontrados:
+ Indicios encontrados: Al funcionar de forma comprobada las reglas en el router/firewall pfSense y estando los firewall de cada maquina virtual deshabilitados se reconfigura nuevamente la dirección IP desde la linea de comando de pfSense, al reiniciar para pobrar el funcionamiento de la conexión esta vuelve a fallar, en este punto es claro que el fallo se encontraba en otra parte de la conexión. El ultimo 
 
 ###  Nota sobre la asistencia de IA.
 
