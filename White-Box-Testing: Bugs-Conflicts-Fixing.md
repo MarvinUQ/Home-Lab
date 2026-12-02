@@ -8,10 +8,6 @@
 
   * WAN 10.10.0.1/24 Kali Linux 10.10.0.10 external threat, MGMT 172.16.1.1/24 Ubuntu-Wazuh 172.16.1.10, its TCP port 1514 opened to collect event data, logs and warnings from running agents from DMZ 172.16.0.1/24 Debian-DVWA 172.16.0.10 and from LAN 192.168.200.1/24 Windows 11 Enterprise 192.168.200.40 and ADDC MS Server 2025 192.168.200.10, TCP port 1515 for agents' authentication and port 443 open to use Windows 11 as SIEM Management Console, ports opened through pfSense firewall rules
 
-ES:  Cuatro redes separadas, cada una con distintos niveles de confianza, todas enrutadas y filtradas a través de un firewall.*
-
-  * WAN 10.10.0.1/24 Kali Linux 10.10.0.10 amenaza externa, MGMT 172.16.1.1/24 Ubuntu-Wazuh 172.16.1.10 con el puerto TCP 1514 para colectar datos de eventos, registros y advertencias enviadas por agentes activos, provenientes de DMZ 172.16.0.1/24 Debian-DVWA 172.16.0.10, y de LAN 192.168.200.1/24 Windows 11 Enterprise 192.168.200.40 y ADDC MS Server 2025 192.168.200.10, el puerto TCP 1515 para la autenticación de agentes, y el puerto 443 abierto para usar Windows 11 como consola de administración SIEM, puertos abiertos mediante reglas en pfSense firewall.
-
   LAN:
 
 <img src="images/dmz-02.png" alt="dmz-02" width="70%">
@@ -24,15 +20,11 @@ ES:  Cuatro redes separadas, cada una con distintos niveles de confianza, todas 
 
    Windows to Ubuntu-Wazuh ports 443, 1514 and 1515: Working properly.
 
-ES: **Probando la conexión entre MGMT y LAN, y entre MGMT y DMZ**
-
 De Windows a Ubuntu-Wazuh los puertos 443, 1514 y 1515: Funcionando apropiadamente
 
 <img src="images/dmz-04.png" alt="dmz-04" width="70%">
 
 - Debian-DVWA to Ubuntu-Wazuh ports 1514 and 1515: Working properly
-  
-ES:  De Debian-DVWA a Ubuntu-Wazuh puertos 1514 y 1515: Funcionando apropiadamente
 
 <img src="images/dmz-05.png" alt="dmz-05" width="70%">
 
@@ -85,6 +77,7 @@ La siguiente herramienta de diagnóstico era la tabla ARP, para buscar discrepan
 
   **Here's the lead anomaly. First, this would be normal behavior (I'll use LAN and Windows as examples): LAN's 192.168.200.1 was assigned on pfSense as the default gateway for all devices connected to pfSense on LAN. Every device on LAN with an IP address in the 192.168.200.1/24 range and 192.168.200.1 as its gateway will reach pfSense as its router's gateway. pfSense assigned this gateway, 192.168.200.1, the MAC address 52:54:00:71:bb:23, and Windows 192.168.200.40 correctly displays its NIC's MAC address, 52:54:00:e1:98:0f. Both of them had their respective MAC addresses displayed on the ARP table.
   Now the anomaly: Debian-DVWA and Ubuntu-Wazuh, which were pinging each other (theoretically) through pfSense after the Windows connection was established with pfSense, don't have their respective NICs' MAC addresses displayed on the ARP table. We can see DMZ's gateway MAC address, 52:54:00:63:63:46, and MGMT's gateway MAC, 52:54:00:90:dd:1f. Then why can't we see Debian-DVWA's and Ubuntu-Wazuh's NIC MAC addresses?**
+VERSION ESPAÑOL.
 
 ES: **Acá está la anomalía principal. Primero, este sería el comportamiento normal (y voy a utilizar LAN y a Windows como ejemplos): LAN 192.168.200.1 fue asignada en pfSense como la puerta de enlace predeterminada para los equipos conectados a pfSense a través de LAN. Cada equipo con una dirección IP en el rango 192.168.200.1/24 y que use como puerta de enlace predeterminada 192.168.200.1 utilizará este acceso a pfSense ya que este se comporta como un router. pfSense le asignó a esta puerta de enlace predeterminada, 192.168.200.1, la dirección MAC 52:54:00:71:bb:23, y Windows 192.168.200.40 muestra la dirección MAC de su NIC, 52:54:00:e1:98:0f. Ambos muestran sus respectivas MACs en la tabla ARP; podemos ver la dirección MAC de la puerta de enlace predeterminada de DMZ, 52:54:00:63:63:46, y la de MGMT, 52:54:00:90:dd:1f. Entonces, ¿por qué no aparecen las direcciones MAC de Debian-DVWA y Ubuntu-Wazuh en la tabla ARP?**
 
@@ -174,7 +167,7 @@ ES:  Probando virsh console.
 
 ES:  Virsh console funcionando apropiadamente.
   
-### -A Note on AI Assistance. (Nota sobre la asistencia de IA.)
+### -A Note on AI Assistance.
 
 Claude (Anthropic) and Gemini (Google) were used throughout this build as technical
 thinking partners — explaining networking and security concepts as they came up,
@@ -185,7 +178,19 @@ ARP conflict above — cross-referencing pfSense's and Debian's ARP tables again
 libvirt network configs to find the duplicate Layer 2 responder — was independent
 work.
 
-ES: (Claude (Anthropic) y Gemini (Google) se usaron a lo largo de este proyecto como
+## Resumen Español
+
+ Laboratorio simulación de ambiente realista con cuatro redes separadas, cada una con distintos niveles de confianza, todas enrutadas y filtradas a través de un firewall: WAN 10.10.0.1/24 Kali Linux 10.10.0.10 amenaza externa, MGMT 172.16.1.1/24 Ubuntu-Wazuh 172.16.1.10 con el puerto TCP 1514 para colectar datos de eventos, registros y advertencias enviadas por agentes activos, provenientes de DMZ 172.16.0.1/24 Debian-DVWA 172.16.0.10, y de LAN 192.168.200.1/24 Windows 11 Enterprise 192.168.200.40 y ADDC MS Server 2025 192.168.200.10, el puerto TCP 1515 para la autenticación de agentes, y el puerto 443 abierto para usar Windows 11 como consola de administración SIEM, puertos abiertos mediante reglas en pfSense firewall.
+
+ Problema: Se debe reestablecer de forma manual la configuración en la maquina virtual Debian DVWA ya que esta una vez que se reinicia pierde la conexión establecida en los puertos 1514 y 1515 mediante los cuales viaja el trafico entre esta maquina virtual que se encuentra en la zona DMZ hacia el servidor Ubuntu que hospeda Wazuh, el cual se encarga de recolectar los registros de eventos de las distintas maquinas virtales del laboratorio, para su posterior analisis en busqueda de incidentes e indicadores de compromisos.
+
+ Este problema impide la recolección de datos automatizada del programa inutilizando su fución principal.
+
+ Indicios encontrados:
+
+###  Nota sobre la asistencia de IA.
+
+Claude (Anthropic) y Gemini (Google) se usaron a lo largo de este proyecto como
 compañeros de pensamiento técnico — explicando conceptos de redes y seguridad a
 medida que surgían, sugiriendo hipótesis para probar cuando algo fallaba, y
 ayudando a generar los diagramas y estructurar este documento. Cada comando, cada
