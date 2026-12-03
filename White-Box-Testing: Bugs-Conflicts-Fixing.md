@@ -157,15 +157,13 @@ respondedor duplicado de Capa 2 — fue trabajo independiente.
 
 # **Wazuh MGMT zone has no internet path: AiSOC calls to Gemini/Groq fail.**
 
-### Problem (Problema)
+### Problem
 
 AiSOC (integrated on Wazuh) failed every call to Gemini and Groq with a DNS resolution error (`NameResolutionError`, `Temporary failure in name resolution`) for both `generativelanguage.googleapis.com` and `api.groq.com`. This is expected behavior, not a bug in AiSOC itself — MGMT was deliberately built as a fully isolated, out-of-band zone with no DNS, no default route, and no NAT path to the real internet.
 
 ES: *AiSOC, integrado en Wazuh, falló en cada llamada a Gemini y Groq con un error de resolución DNS. Esto es un comportamiento esperado, no un error de AiSOC — MGMT se construyó deliberadamente como una zona totalmente aislada y fuera de banda, sin DNS, sin ruta por defecto y sin NAT hacia internet real.*
 
 **Immediate action, independent of the network fix:** both API keys (Gemini, Groq) were revoked, since the failed-call logs had already printed the live key strings in plaintext.
-
-ES: *Acción inmediata, independiente de la solución de red: ambas llaves de API — Gemini y Groq — fueron revocadas, ya que los registros de las llamadas fallidas ya habían impreso las llaves en texto plano.*
 
 ### Discarded approach: second NIC on Wazuh (Enfoque descartado: segunda NIC en Wazuh)
 
@@ -282,9 +280,11 @@ Final verification — `resolvectl query`, `nc -zv <host> 443` for both Groq and
 
 Gemini's API sits behind Google's anycast infrastructure with many rotating addresses. pfSense's FQDN-type alias only re-resolves periodically and caches a small snapshot, while Wazuh's own DNS queries can return a different IP each time. This produces intermittent blocked connections to Gemini specifically — visible in the firewall log as legitimate TCP SYNs to shifting `172.217.x.x` addresses hitting default-deny, not a misconfiguration. Documented as an accepted risk rather than something to chase further. If it becomes a practical problem, options are: a shorter alias re-resolution interval, a broader IP-range allow (trades away some least-privilege precision), or relying on AiSOC's own retry logic to absorb occasional failures.
 
-## Resumen español: Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq falla
+## Resumen español: Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq fallan.
 
-ES: *La API de Gemini está detrás de infraestructura anycast de Google con muchas direcciones rotativas. El alias de pfSense se re-resuelve periódicamente pero con una instantánea pequeña, mientras que las consultas DNS de Wazuh pueden devolver una IP distinta cada vez. Esto produce bloqueos intermitentes hacia Gemini específicamente — no es un error de configuración, sino un límite estructural. Se documenta como riesgo aceptado en vez de algo a resolver más a fondo.*
+- Problema: Gemini y Groq carecen de conexión a internet, este es un comportamiento normal debido a que MGMT esta aislada de internet.
+
+*La API de Gemini está detrás de infraestructura anycast de Google con muchas direcciones rotativas. El alias de pfSense se re-resuelve periódicamente pero con una instantánea pequeña, mientras que las consultas DNS de Wazuh pueden devolver una IP distinta cada vez. Esto produce bloqueos intermitentes hacia Gemini específicamente — no es un error de configuración, sino un límite estructural. Se documenta como riesgo aceptado en vez de algo a resolver más a fondo.*
 
 ---
 
