@@ -1,4 +1,4 @@
-# **The DMZ <--> MGMT connection conflict. (Conflicto de comunicación DMZ <--> MGMT.)**
+# **The DMZ <--> MGMT connection conflict.**
 
 - pfSense up and running
 
