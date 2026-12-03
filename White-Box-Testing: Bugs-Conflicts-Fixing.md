@@ -44,7 +44,7 @@
 
 - After rebooting once again, connection testing between Debian-DVWA and Ubuntu-Wazuh was refused. The next tests used pfSense's own diagnostic tools on the WebGUI.
 
-  MGMT PING --> DMZ
+MGMT PING --> DMZ
 
 <img src="images/dmz-10.png" alt="dmz-10" width="70%">
 
