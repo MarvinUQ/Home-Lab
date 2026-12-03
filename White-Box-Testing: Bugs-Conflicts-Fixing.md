@@ -126,7 +126,7 @@ ARP conflict above — cross-referencing pfSense's and Debian's ARP tables again
 libvirt network configs to find the duplicate Layer 2 responder — was independent
 work.
 
-## Resumen Español
+## Resumen Español: Conflicto de comunicación DMZ <--> MGMT.
 
 - Laboratorio simulación de ambiente realista con cuatro redes separadas, cada una con distintos niveles de confianza, todas enrutadas y filtradas a través de un firewall: WAN 10.10.0.1/24 Kali Linux 10.10.0.10 amenaza externa, MGMT 172.16.1.1/24 Ubuntu-Wazuh 172.16.1.10 con el puerto TCP 1514 para colectar datos de eventos, registros y advertencias enviadas por agentes activos, provenientes de DMZ 172.16.0.1/24 Debian-DVWA 172.16.0.10, y de LAN 192.168.200.1/24 Windows 11 Enterprise 192.168.200.40 y ADDC MS Server 2025 192.168.200.10, el puerto TCP 1515 para la autenticación de agentes, y el puerto 443 abierto para usar Windows 11 como consola de administración SIEM, puertos abiertos mediante reglas en pfSense firewall.
 
@@ -155,7 +155,7 @@ respondedor duplicado de Capa 2 — fue trabajo independiente.
 
 ---
 
-# **Wazuh MGMT zone has no internet path: AiSOC calls to Gemini/Groq fail. (Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq fallan)**
+# **Wazuh MGMT zone has no internet path: AiSOC calls to Gemini/Groq fail.**
 
 ### Problem (Problema)
 
@@ -281,6 +281,8 @@ Final verification — `resolvectl query`, `nc -zv <host> 443` for both Groq and
 ### Known accepted limitation (Limitación aceptada conocida)
 
 Gemini's API sits behind Google's anycast infrastructure with many rotating addresses. pfSense's FQDN-type alias only re-resolves periodically and caches a small snapshot, while Wazuh's own DNS queries can return a different IP each time. This produces intermittent blocked connections to Gemini specifically — visible in the firewall log as legitimate TCP SYNs to shifting `172.217.x.x` addresses hitting default-deny, not a misconfiguration. Documented as an accepted risk rather than something to chase further. If it becomes a practical problem, options are: a shorter alias re-resolution interval, a broader IP-range allow (trades away some least-privilege precision), or relying on AiSOC's own retry logic to absorb occasional failures.
+
+## Resumen español: Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq falla
 
 ES: *La API de Gemini está detrás de infraestructura anycast de Google con muchas direcciones rotativas. El alias de pfSense se re-resuelve periódicamente pero con una instantánea pequeña, mientras que las consultas DNS de Wazuh pueden devolver una IP distinta cada vez. Esto produce bloqueos intermitentes hacia Gemini específicamente — no es un error de configuración, sino un límite estructural. Se documenta como riesgo aceptado en vez de algo a resolver más a fondo.*
 
