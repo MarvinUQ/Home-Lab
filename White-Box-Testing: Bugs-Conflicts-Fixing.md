@@ -252,8 +252,6 @@ and running `netplan apply`. Confirmed persistent (sourced from the config file,
 
 Rule 2 originally selected **Echo Reply** instead of **Echo Request** — an easy mix-up, since pfSense lists them adjacently in the subtype picker. Since pfSense is stateful, only the request direction needed an explicit rule; the reply is auto-permitted via the state table once corrected.
 
-ES: *Regla final de MGMT: tres reglas de privilegio mínimo — DNS hacia el resolutor de pfSense, ICMP Echo Request para diagnóstico, y TCP/443 hacia el alias de las APIs de IA. La regla ICMP inicialmente tenía seleccionado "Echo Reply" en vez de "Echo Request" por error — al ser pfSense un firewall con estado, solo la solicitud necesitaba regla explícita.*
-
 <img src="images/AI-Int-Con29.png" alt="AI-Int-Con29" width="70%">
 
 Final verification — `resolvectl query`, `nc -zv <host> 443` for both Groq and Gemini, and `ping -c3 8.8.8.8` — all succeeded from Wazuh through the locked-down ruleset.
@@ -264,11 +262,13 @@ Gemini's API sits behind Google's anycast infrastructure with many rotating addr
 
 ## Resumen español: Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq fallan.
 
-- Problema: Gemini y Groq carecen de conexión a internet, este es un comportamiento normal debido a que MGMT esta aislada de internet.
+- Problema: Gemini y Groq carecen de conexión a internet, este es un comportamiento normal debido a que MGMT es una red aislada de internet.
 
 - Solución: Enrutar la salida de MGMT a traves de LAN en pfSense.
 
-- Método: Usar un enmascarmiento de la dirección IP interna (MGMT) para que sus conexiones salientes y entrantes se establezcan mediante la dirección IP de la interfaz con conexión a internet.
+- Método: Usar un enmascarmiento de la dirección IP interna (MGMT) para que sus conexiones salientes y entrantes se establezcan mediante la dirección IP de la interfaz con conexión a internet, agregar en pfSense una regla de redireccionamiento de comunicasiones salientes hacia el puente de `Fedora Linux` a travez de LAN.
+
+  Una opción donde se conectaba una segunda Tarjeta de Interfaz de Red (NIC) para dar acceso al internet fue descartada por impráctica, la ruta predeterminada preferida para la salida de tráfico sería siempre la primer Tarjeta de MGMT en lugar de la segunda Tarjeta instalada para ese propósito. 
 
 - Error de puerto de destino inalcansable: Este error se produce porque cada una de las redes virtuales nuevas en `virt-manager` se creo bajo la categoria de "Red Aislada", una caracteristica importante de este tipo de redes es el rechazo explicito de conexiones por redireccionamiento. Este bloqueo es independiente de la configuración de zona de firewalld y tiene prioridad sobre ella.
 
