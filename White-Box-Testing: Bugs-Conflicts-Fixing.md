@@ -44,8 +44,6 @@
 
 - After rebooting once again, connection testing between Debian-DVWA and Ubuntu-Wazuh was refused. The next tests used pfSense's own diagnostic tools on the WebGUI.
 
-ES:  Después de reiniciar nuevamente al probar la conexión desde Debian-DVWA a Ubuntu-Wazuh esta era rechazada. Las siguientes pruebas se hicieron utilizando las herramientas de diagnóstico propias de pfSense desde su interfaz gráfica.
-
   MGMT PING --> DMZ
 
 <img src="images/dmz-10.png" alt="dmz-10" width="70%">
@@ -58,37 +56,22 @@ ES:  Después de reiniciar nuevamente al probar la conexión desde Debian-DVWA a
 
   The next diagnostic tool was the ARP table, looking for discrepancies or anomalies.
 
-ES: En ambas pruebas el ping fue exitoso, 0% de pérdida de paquetes.
-
-La siguiente herramienta de diagnóstico era la tabla ARP, para buscar discrepancias o anomalías.
-
 <img src="images/dmz-12.png" alt="dmz-12" width="70%">
 
   **Here's the lead anomaly. First, this would be normal behavior (I'll use LAN and Windows as examples): LAN's 192.168.200.1 was assigned on pfSense as the default gateway for all devices connected to pfSense on LAN. Every device on LAN with an IP address in the 192.168.200.1/24 range and 192.168.200.1 as its gateway will reach pfSense as its router's gateway. pfSense assigned this gateway, 192.168.200.1, the MAC address 52:54:00:71:bb:23, and Windows 192.168.200.40 correctly displays its NIC's MAC address, 52:54:00:e1:98:0f. Both of them had their respective MAC addresses displayed on the ARP table.
   Now the anomaly: Debian-DVWA and Ubuntu-Wazuh, which were pinging each other (theoretically) through pfSense after the Windows connection was established with pfSense, don't have their respective NICs' MAC addresses displayed on the ARP table. We can see DMZ's gateway MAC address, 52:54:00:63:63:46, and MGMT's gateway MAC, 52:54:00:90:dd:1f. Then why can't we see Debian-DVWA's and Ubuntu-Wazuh's NIC MAC addresses?**
-VERSION ESPAÑOL.
-
-ES: **Acá está la anomalía principal. Primero, este sería el comportamiento normal (y voy a utilizar LAN y a Windows como ejemplos): LAN 192.168.200.1 fue asignada en pfSense como la puerta de enlace predeterminada para los equipos conectados a pfSense a través de LAN. Cada equipo con una dirección IP en el rango 192.168.200.1/24 y que use como puerta de enlace predeterminada 192.168.200.1 utilizará este acceso a pfSense ya que este se comporta como un router. pfSense le asignó a esta puerta de enlace predeterminada, 192.168.200.1, la dirección MAC 52:54:00:71:bb:23, y Windows 192.168.200.40 muestra la dirección MAC de su NIC, 52:54:00:e1:98:0f. Ambos muestran sus respectivas MACs en la tabla ARP; podemos ver la dirección MAC de la puerta de enlace predeterminada de DMZ, 52:54:00:63:63:46, y la de MGMT, 52:54:00:90:dd:1f. Entonces, ¿por qué no aparecen las direcciones MAC de Debian-DVWA y Ubuntu-Wazuh en la tabla ARP?**
 
 - One last corroboration, using command ```arp -an``` on pfSense's shell to be sure there are no discrepancies with what was shown on the WebGUI.
-  
- ES: Una última corroboración, utilizando el comando ```arp -an``` en la línea de comandos en pfSense para asegurarse que no hay discrepancias con lo mostrado en la interfaz de la web.
 
 <img src="images/dmz-13.png" alt="dmz-13" width="70%">
 
   No discrepancies.
-  
-ES:  No hay discrepancias.
 
 - Explanation of normal behavior: DMZ is an isolated network, with only 2 devices in it, Debian-DVWA and the router (pfSense). The only possible connection inside this network is between Debian-DVWA and the router; when Debian-DVWA sends an ARP request, the only device listening and available to answer is the router. Using the command ```ip neighbor```, a request is sent to all devices listening for the device with the IPv4 address 172.16.0.1 to answer back its MAC address. One device answers, and the MAC address of this device is: 52:54:00:fb:0a:b1 ... This is it. Problem found.
-
-ES:  Explicación del comportamiento normal: DMZ es una red aislada, con solo 2 dispositivos, Debian-DVWA y un router (pfSense). La única conexión posible dentro de esta red es entre Debian-DVWA y el router; cuando Debian-DVWA envía un pedido ARP, el único equipo escuchando y con posibilidad de respuesta es el router. Usando el comando ```ip neighbor```, se envía un pedido de respuesta de la MAC hacia todos los equipos escuchando, para que el equipo que tiene asignada la dirección IPv4 172.16.0.1 responda de vuelta su dirección MAC. Un equipo responde, y la dirección MAC de este equipo es: 52:54:00:fb:0a:b1 ... Y aquí está, problema encontrado.
 
 <img src="images/dmz-14.png" alt="dmz-14" width="70%">
 
 - What's happening here? There's a conflict: the same IP address is being used as the default gateway for the bridge between the virtual network and the host — in this case, Fedora Linux, as seen on *virbr3*. The MAC address answering the MAC request is the bridge's MAC: 52:54:00:fb:0a:b1. The default gateway on pfSense should be the one answering back the MAC request: 52:54:00:63:63:46.
-
-ES:  ¿Qué está ocurriendo aquí? Existe un conflicto: la misma dirección IP está siendo utilizada como puerta de enlace predeterminada del puente entre la red virtual y el sistema operativo anfitrión — en este caso, Fedora Linux, como se muestra en *virbr3*. La dirección MAC que responde al pedido de MAC es la MAC del puente: 52:54:00:fb:0a:b1. La puerta de enlace predeterminada de pfSense debería ser la única que responde de vuelta al pedido de MAC: 52:54:00:63:63:46.
 
 <img src="images/dmz-15.png" alt="dmz-15" width="70%">
 
@@ -177,7 +160,11 @@ work.
 
 - Causa del problema encontrada: Para descubrir que produce la anomalía en la tabla ARP se utiliza en la linea de comando de Debian-DWVA el comando `ip neighbor` de esta manera se envia una pregunta ARP para que todas las computadoras conectadas en la red respondan su dirección MAC, en este caso siendo Debian-DWVA la unica maquina en la red DMZ su único vecino debe el router/firewall pfSense, por lo que la respuesta al comando debe ser la dirección MAC mostrada en la tabla ARP en la herramienta de diagnóstico de pfSense, sin embargo la dirección MAC de el equipo que respondió era distinta, esto concluyó que la zona DMZ solo encontraba la dirección MAC de pfSense cuando era manualmente configurada pero una vez reiniciada la maquina virtual esta llamaba por defecto a otra dirección MAC como puerta de acceso predeterminada.
 
-  Una vez conociendo la dirección MAC que respondia a Debian-DWVA se identifica como la dirección MAC del puente en `virt-manager` entre el equipo host `Fedora Linux` y la conexión virtual aislada de DMZ, exactamente esta misma configuración ocurria en MGMT por lo que esto establecia la razón por la cual ambas maquinas virtuales aunque establecian conexión por ping (ICMP) no se mostraban en la tabla ARP
+  Una vez conociendo la dirección MAC que respondia a Debian-DWVA se identifica como la dirección MAC del puente en `virt-manager` entre el equipo host `Fedora Linux` y la conexión virtual aislada de DMZ, exactamente esta misma configuración ocurria en MGMT por lo que esto establecia la razón por la cual ambas maquinas virtuales aunque establecian conexión por ping (ICMP) no se mostraban en la tabla ARP. El error que ocurre en esta configuración es que la dirección de la puerta de acceso predeterminada en ambos, pfSense y en la conexion virtual en `virt-manager` apunta a la misma dirección IP.
+
+- Solución: Existen 2 posibles soluciones para este error de configuración, la primera es modificar la dirección IP en el puente de `virt-manager` para continuar teniendo una conexión directa de cada una de estas zonas con `Fedora Linux` y la segunda solución es eliminar por completo esta puerta de acceso entre el host y las subredes.
+
+  En este caso se decidió que la solución mas sensata es eliminar la puerta de acceso predeterminada entre el host y las subredes, ya que el aislamiento es una parte importante en el laboratorio, para evitar ruido innecesario generado por conexiones que pueden ser enrutadas a travez del firewall, para tener mejor control y mantener cada subred aislada.
 
 ###  Nota sobre la asistencia de IA.
 
