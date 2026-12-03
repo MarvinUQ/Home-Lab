@@ -75,7 +75,7 @@
 
 <img src="images/dmz-15.png" alt="dmz-15" width="70%">
 
-- ***The solution (La solución)***
+- ***The solution***
 
   There are 2 solutions (both can be used on each network, DMZ or MGMT):
   
