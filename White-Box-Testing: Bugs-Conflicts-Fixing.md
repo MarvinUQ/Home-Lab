@@ -8,11 +8,11 @@
 
   * WAN 10.10.0.1/24 Kali Linux 10.10.0.10 external threat, MGMT 172.16.1.1/24 Ubuntu-Wazuh 172.16.1.10, its TCP port 1514 opened to collect event data, logs and warnings from running agents from DMZ 172.16.0.1/24 Debian-DVWA 172.16.0.10 and from LAN 192.168.200.1/24 Windows 11 Enterprise 192.168.200.40 and ADDC MS Server 2025 192.168.200.10, TCP port 1515 for agents' authentication and port 443 open to use Windows 11 as SIEM Management Console, ports opened through pfSense firewall rules
 
-  LAN:
+ LAN:
 
 <img src="images/dmz-02.png" alt="dmz-02" width="70%">
 
-  DMZ:
+ DMZ:
 
 <img src="images/dmz-03.png" alt="dmz-03" width="70%">
 
