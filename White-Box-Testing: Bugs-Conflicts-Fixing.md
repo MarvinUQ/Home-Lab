@@ -403,14 +403,18 @@ Packet capture on Kali's own interface was the deciding evidence — not pfSense
 
 ES: La captura de paquetes en la propia interfaz de Kali fue la evidencia decisiva, no los registros de pfSense, ya que pf no tenía nada más que registrar una vez que el paquete se permitió correctamente. (Ver bloques de código arriba.)
 
-## Lessons Learned / Lecciones aprendidas
+## Lessons Learned
 
 - **The GUI is not ground truth.** `pfctl -sr` is the only reliable way to confirm what pfSense is actually enforcing, independent of what the web interface displays.
 - **Firewall logs only show what that firewall did.** Once pfSense correctly passes a packet, it has nothing further to log — a silent drop further down the path (in this case, the destination host itself) is invisible from pfSense's perspective no matter how thoroughly its logs are read.
 - **Packet capture at the source is the tiebreaker.** Comparing request-sent vs. reply-received on Kali's own interface was the only vantage point that could distinguish "somewhere in the network path" from "the destination host itself" as the cause of silence.
 - **ICMP has no failure signal.** Unlike TCP (RST) or some UDP cases (ICMP port-unreachable), a dropped ICMP echo request just produces silence — making source-side capture the default diagnostic step for any "ping just doesn't work" case, not a last resort.
 
-ES: - **La interfaz gráfica no es la verdad absoluta.** `pfctl -sr` es la única forma confiable de confirmar lo que pfSense realmente está aplicando, independientemente de lo que muestre la interfaz web.
+## Resumen Español: Solución de problemas de conectividad ICMP WAN -> LAN
+
+- Lecciones aprendidas:
+
+- **La interfaz gráfica no es la verdad absoluta.** `pfctl -sr` es la única forma confiable de confirmar lo que pfSense realmente está aplicando, independientemente de lo que muestre la interfaz web.
 - **Los registros del firewall solo muestran lo que ese firewall hizo.** Una vez que pfSense permite correctamente un paquete, no tiene nada más que registrar; un descarte silencioso más adelante en la ruta (en este caso, el propio host de destino) es invisible desde la perspectiva de pfSense sin importar cuán a fondo se lean sus registros.
 - **La captura de paquetes en el origen es el desempate.** Comparar solicitudes enviadas frente a respuestas recibidas en la propia interfaz de Kali fue el único punto de vista capaz de distinguir "en algún punto de la red" de "el propio host de destino" como causa del silencio.
 - **ICMP no tiene señal de fallo.** A diferencia de TCP (RST) o algunos casos de UDP (ICMP puerto inalcanzable), una solicitud ICMP echo descartada simplemente produce silencio, lo que convierte la captura desde el origen en el paso de diagnóstico predeterminado para cualquier caso de "el ping simplemente no funciona", no en un último recurso.
@@ -433,7 +437,7 @@ New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Allow ICMPv4-In (Ping)" `
 
 ---
 
-## Stale DHCP-Learned DNS from Detached "online" NIC (Kali) (DNS obsoleto obtenido por DHCP de tarjeta de red "con conexión a internet" desconectada (Kali))
+# Stale DHCP-Learned DNS from Detached "online" NIC (Kali) (DNS obsoleto obtenido por DHCP de tarjeta de red "con conexión a internet" desconectada (Kali))
 
 **Symptom:** Nmap scans against Win11Lab showed DNS queries going to
 `192.168.100.1:53` instead of the documented `1.1.1.1`, despite Kali being
