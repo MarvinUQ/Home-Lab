@@ -87,8 +87,6 @@
 
 - The chosen solution was the second option; it better covers the needs of the project, since having the networks in complete isolation from the host avoids possible data contamination and information registered in logs from unforeseen communications between virtual machines and the host. 
 
-ES:  La solución elegida fue la segunda opción; esta es la que se adapta mejor a las necesidades del proyecto, ya que el total aislamiento de las redes hacia el anfitrión evita la posible contaminación en los datos e información que puede aparecer en registros por comunicación imprevista entre las máquinas virtuales y el anfitrión.
-
 <img src="images/dmz-17.png" alt="dmz-17" width="70%">
 
 <img src="images/dmz-18.png" alt="dmz-18" width="70%">
@@ -99,21 +97,11 @@ ES:  La solución elegida fue la segunda opción; esta es la que se adapta mejor
  
   2. A (virtual) straight connection, similar to a serial cable connected directly between Fedora and Ubuntu-Wazuh, via ***virsh console***, a tool of virt-manager. This connection doesn't need the network to be working to connect Fedora to Ubuntu-Wazuh, which makes it well suited for troubleshooting and for repairing the virtual machine even if it has boot problems.
 
-ES: Para cerrar, con ambas redes en completo aislamiento de Fedora, es necesario garantizarle a este acceso a Ubuntu-Wazuh para facilidad de administración y solución de problemas. Este acceso es garantizado mediante 2 métodos:
-
-  1. A nivel de red, utilizando reglas de firewall en pfSense para conectar Fedora por medio del puente entre este y la red LAN en 192.168.200.254, dejando pasar comunicación por el puerto TCP/22 para ***SSH***, un protocolo de comunicación rápido, fiable y seguro.
-    
-  2. Por conexión directa (virtual), similar a un cable de serie que conecta directamente Fedora y Ubuntu-Wazuh, por medio de ***virsh console***, una herramienta de virt-manager. Esta conexión no necesita que la red se encuentre funcionando para conectar a Fedora con Ubuntu-Wazuh, lo que la hace apta para solucionar problemas y reparar la máquina virtual incluso si tiene problemas de arranque.
-
 <img src="images/dmz-19.png" alt="dmz-19" width="70%">
 
   SSH enabled and working.
 
-ES: SSH habilitado y funcionando
-
 - After enabling virsh console and running it, the host's console only responds to the exit key combination ```ctrl + ]```, so this line ```console=tty0 console=ttyS0, 115200n8``` must be added to Ubuntu-Wazuh's GRUB configuration file to tell the kernel to send the console output to 2 different consoles, ```console=ttyS0``` being the serial console that is connected to virsh console.
-
-ES: Después de habilitar virsh console y ejecutarlo, la consola del anfitrión respondía a la combinación de teclas para cerrar virsh console ```ctrl + ]```, así que esta línea ```console=tty0 console=ttyS0, 115200n8``` se debe agregar al archivo de configuración del GRUB de Ubuntu-Wazuh para indicar al kernel que debe enviar la salida de la consola a 2 consolas distintas al mismo tiempo, siendo ```console=ttyS0``` la consola del puerto de serie virtual que se conecta a virsh console.
 
 <img src="images/dmz-20.png" alt="dmz-20" width="70%">
 
@@ -121,17 +109,11 @@ ES: Después de habilitar virsh console y ejecutarlo, la consola del anfitrión 
 
   GRUB modified and updated.
 
-ES:  GRUB modificado y actualizado.
-
 - Testing virsh console.
-
-ES:  Probando virsh console.
 
 <img src="images/dmz-22.png" alt="dmz-22" width="70%">
 
   Virsh console properly working.
-
-ES:  Virsh console funcionando apropiadamente.
   
 ### -A Note on AI Assistance.
 
