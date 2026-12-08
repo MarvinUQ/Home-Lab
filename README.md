@@ -42,7 +42,7 @@ ____
 
 ### ES: Estos conflictos, errores y soluciones son parte de un método de practica en el cual tengo completo acceso al proceso de forma completa, desde el test de penetración hasta el análisis de los registros y data, esto da una mayor perspectiva de lo que pasa durante un ataque pero al mismo tiempo contradice el propósito de un test de penetración donde el atacante si no puede acceder mediante una herramienta debe buscar otras maneras con esa o con otras herramientas, en lugar de esperar que el soporte técnico de la organización atacada le abra las puertas para que el pueda atacar. Para tener una mejor compresión de como cada rol trabaja en la vida real voy a cambiar por la metodología Black-Box-Testing, cuyo forma de funcionar me va ayudar a aprender mediante probar y practicar cada rol enfocado en sus respectivas herramientas, técnicas y procesos de pensamiento.
 
--[The DMZ <--> MGMT connection conflict. (Conflicto de comunicación DMZ <--> MGMT.)](Bugs-Conflicts-Fixing.md#**The-DMZ-<-->-MGMT-connection-conflict.-(Conflicto-de-comunicación-DMZ-<-->-MGMT.)**)
+-[The DMZ <--> MGMT connection conflict. (Conflicto de comunicación DMZ <--> MGMT.)](https://github.com/MarvinUQ/Home-Lab/blob/main/White-Box-Testing%3A%20Bugs-Conflicts-Fixing.md#the-dmz----mgmt-connection-conflict)
 
 -[Wazuh MGMT zone has no internet path: AiSOC calls to Gemini/Groq fail. (Zona MGMT de Wazuh sin acceso a internet: las llamadas de AiSOC a Gemini/Groq fallan)](Bugs-Conflicts-Fixing.md#wazuh-mgmt-zone-has-no-internet-path-aisoc-calls-to-geminigroq-fail-zona-mgmt-de-wazuh-sin-acceso-a-internet-las-llamadas-de-aisoc-a-geminigroq-fallan)
 
